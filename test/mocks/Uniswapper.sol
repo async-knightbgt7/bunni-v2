@@ -46,6 +46,7 @@ contract Uniswapper is ILockCallback {
 
         _settleCurrency(lockCaller, key.currency0, amount0);
         _settleCurrency(lockCaller, key.currency1, amount1);
+        return bytes("");
     }
 
     /// @param token The token to pay
