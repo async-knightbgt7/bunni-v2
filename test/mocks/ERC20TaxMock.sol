@@ -5,27 +5,6 @@ pragma solidity ^0.8.0;
 import {ERC20} from "../../src/base/ERC20.sol";
 
 contract ERC20TaxMock is ERC20 {
-    /// @dev `keccak256(bytes("Transfer(address,address,uint256)"))`.
-    uint256 private constant _TRANSFER_EVENT_SIGNATURE =
-        0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef;
-
-    /// @dev The balance slot of `owner` is given by:
-    /// ```
-    ///     mstore(0x0c, _BALANCE_SLOT_SEED)
-    ///     mstore(0x00, owner)
-    ///     let balanceSlot := keccak256(0x0c, 0x20)
-    /// ```
-    uint256 private constant _BALANCE_SLOT_SEED = 0x87a211a2;
-
-    /// @dev The allowance slot of (`owner`, `spender`) is given by:
-    /// ```
-    ///     mstore(0x20, spender)
-    ///     mstore(0x0c, _ALLOWANCE_SLOT_SEED)
-    ///     mstore(0x00, owner)
-    ///     let allowanceSlot := keccak256(0x0c, 0x34)
-    /// ```
-    uint256 private constant _ALLOWANCE_SLOT_SEED = 0x7f5e9f20;
-
     uint256 public constant TAX_MULTIPLIER = 95; // 5% tax
 
     function mint(address to, uint256 amount) public {
